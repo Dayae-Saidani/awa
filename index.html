@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+<title>Love Surprise</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Pacifico&display=swap');
+
+body, html {
+    margin: 0;
+    padding: 0;
+    width: 100%;
+    height: 100%;
+    font-family: 'Pacifico', cursive;
+    background: linear-gradient(to bottom, #ff4d4d, #ff944d);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    overflow: hidden;
+}
+
+.header {
+    position: fixed;
+    top: 10px;
+    left: 10px;
+    font-size: 16px;
+    color: white;
+    font-weight: bold;
+    z-index: 10;
+}
+
+h1 {
+    font-size: 28px;
+    color: white;
+    margin-bottom: 50px;
+    padding: 0 20px;
+}
+
+.buttons {
+    display: flex;
+    gap: 20px;
+    justify-content: center;
+    margin-bottom: 50px;
+    z-index: 10;
+}
+
+button {
+    font-size: 26px;
+    padding: 20px 50px;
+    border: none;
+    border-radius: 15px;
+    color: white;
+    background: red;
+}
+
+#noBtn {
+    background: grey;
+    cursor: not-allowed;
+}
+
+.message {
+    font-size: 32px;
+    color: white;
+    display: none;
+    margin-top: 30px;
+    z-index: 10;
+}
+
+/* Hearts animation */
+.heart {
+    position: fixed;
+    color: red;
+    font-size: 24px;
+    pointer-events: none;
+    user-select: none;
+    animation-name: floatUp;
+    animation-timing-function: linear;
+    animation-fill-mode: forwards;
+}
+
+@keyframes floatUp {
+    0% { transform: translateY(0px) rotate(0deg); opacity: 1; }
+    100% { transform: translateY(-400px) rotate(360deg); opacity: 0; }
+}
+</style>
+</head>
+<body>
+
+<div class="header">Designed by Dayae</div>
+<h1>Since you are bored</h1>
+
+<div class="buttons">
+    <button id="yesBtn">Yes</button>
+    <button id="noBtn">No</button>
+</div>
+
+<div class="message" id="loveMsg">I love you AWA ❤️❤️❤️</div>
+
+<script>
+const yesBtn = document.getElementById('yesBtn');
+const noBtn = document.getElementById('noBtn');
+const loveMsg = document.getElementById('loveMsg');
+
+noBtn.addEventListener('click', () => {
+    alert("You can't choose No ❤️");
+});
+
+yesBtn.addEventListener('click', () => {
+    loveMsg.style.display = 'block';
+    spawnHearts(30);
+});
+
+function spawnHearts(count) {
+    for (let i = 0; i < count; i++) {
+        const heart = document.createElement('div');
+        heart.className = 'heart';
+        heart.innerHTML = '❤️';
+        heart.style.left = Math.random() * (window.innerWidth - 30) + 'px';
+        heart.style.fontSize = (20 + Math.random() * 25) + 'px';
+        heart.style.animationDuration = (3 + Math.random() * 2) + 's';
+        document.body.appendChild(heart);
+
+        setTimeout(() => heart.remove(), 3500);
+    }
+}
+
+setInterval(() => spawnHearts(1), 500);
+</script>
+
+</body>
+</html>
